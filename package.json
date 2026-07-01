@@ -5,12 +5,16 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "node index.js"
+    "start": "nodemon index.js"
   },
   "author": "Danilo Santitto",
   "license": "MIT",
   "dependencies": {
-    "express": "^4.18.1",
-    "express-access-token": "^1.1.6"
+    "express": "^5.2.1",
+    "express-access-token": "^1.1.8",
+    "node-rtsp-stream": "^0.0.9"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
   }
 }

@@ -1,0 +1,47 @@
+Subject: Request for Technical Documentation - PTZ Control for Yoosee Camera (LAN Configuration)
+
+To: Yoosee Technical Support <support@yoosee.com>
+
+Dear Yoosee Support Team,
+
+I am writing to request technical documentation for an IP camera, FNKvision 4G,
+when configured for LAN (wired) and Wi-Fi operation.
+
+The model are FNK-D15/4G(B) - (Model: IPC, Firmware: 37.01.109, Hardware: Ver 2.1)
+
+The camera I'm testing with, have ID: 7084449975
+
+I have 6 of these cameras, 2 are off-site, with SIM cards, and 4 are at my location, 
+connected via LAN. Of the 4 local, 2 are wired and 2 need Wi-Fi configuration.
+
+
+Specifically, I need documentation for:
+
+1. PTZ (Pan-Tilt-Zoom) Control Protocol
+   - The camera accepts RTSP SET_PARAMETER commands and returns "RTSP/1.0 200 OK" but does not physically move
+   - Current implementation uses: SET_PARAMETER rtsp://{ip}/onvif1 with Content-type: ptzCmd:{direction}
+   - Need to know if additional commands, initialization steps, or configuration is required for PTZ movement
+
+2. Camera Configuration
+   - How to access and configure camera settings via LAN
+   - Whether PTZ needs to be enabled in camera settings
+   - Web interface access methods for LAN-connected cameras
+
+3. RTSP Streaming
+   - Proper RTSP stream URLs and parameters
+   - Supported codecs and formats
+   - Authentication requirements (if any)
+
+Camera Details:
+- IP Address: 192.168.1.34
+- RTSP Port: 554
+- RTSP Stream URL: rtsp://192.168.1.34:554/onvif1 (Works with VLC)
+- Camera responds to RTSP commands but PTZ movement is not functioning
+
+Please provide any available technical documentation, API references, or configuration guides for LAN-based camera control.
+
+Thank you for your assistance.
+
+Best regards,
+Mogens M.
+yoosee.com@fumlersoft.dk

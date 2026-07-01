@@ -4,10 +4,11 @@ const fs = require('fs');
 const moveTo = require('./control');
 
 const app = express();
+app.use(express.static('public'));
 
 var actionArray = [
     "UP",
-    "DWON",
+    "DOWN",
     "LEFT",
     "RIGHT"
 ]
@@ -60,7 +61,6 @@ app.get('/:token/:ip/right',
     moveTo(req.params.ip, actionArray[3]);
     res.send('Action right performed successfully');
 });
-
 
 const PORT = 8080
 app.listen(PORT, () => console.log(`app listening at: ${PORT}`));
