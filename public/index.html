@@ -109,11 +109,32 @@
             background: #f8d7da;
             color: #721c24;
         }
+        .video-container {
+            margin-bottom: 30px;
+            border-radius: 12px;
+            overflow: hidden;
+            background: #000;
+        }
+        #video {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
     </style>
 </head>
 <body>
     <div class="container">
         <h1>📷 Yoosee Camera Control</h1>
+        <div class="config">
+            <label for="videoMode">Video Mode</label>
+            <select id="videoMode" onchange="changeVideoMode()">
+                <option value="snapshot">Snapshot (Low Bandwidth)</option>
+                <option value="stream">Stream (Higher Bandwidth)</option>
+            </select>
+        </div>
+        <div class="video-container">
+            <img id="video" src="/snapshot" alt="Camera stream">
+        </div>
         <div class="config">
             <label for="token">Token</label>
             <input type="text" id="token" placeholder="Enter your token">
@@ -182,6 +203,46 @@
         document.getElementById('token').addEventListener('change', (e) => {
             localStorage.setItem('yoosee_token', e.target.value.trim());
         });
+
+        // Video mode switching
+        let refreshInterval = null;
+        const video = document.getElementById('video');
+        let isLoading = false;
+
+        function loadSnapshot() {
+            if (isLoading) return;
+            isLoading = true;
+            
+            const img = new Image();
+            img.onload = function() {
+                video.src = this.src;
+                isLoading = false;
+            };
+            img.onerror = function() {
+                isLoading = false;
+            };
+            img.src = '/snapshot?t=' + new Date().getTime();
+        }
+
+        function changeVideoMode() {
+            const mode = document.getElementById('videoMode').value;
+            
+            if (refreshInterval) {
+                clearInterval(refreshInterval);
+                refreshInterval = null;
+            }
+
+            if (mode === 'snapshot') {
+                loadSnapshot();
+                refreshInterval = setInterval(loadSnapshot, 1000);
+            } else {
+                video.src = '/stream';
+            }
+        }
+
+        // Start in snapshot mode
+        loadSnapshot();
+        refreshInterval = setInterval(loadSnapshot, 1000);
     </script>
 </body>
 </html>
